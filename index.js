@@ -1,0 +1,42 @@
+
+import express from "express";
+import dotenv from "dotenv";
+import {connectDB} from "./config/db.js";
+
+import productRoutes from './routes/productRoutes.js';
+
+import authRoutes from './routes/adminRoutes.js';
+
+import userRoutes from "./routes/userRoutes.js";
+import {protect} from './middlewares/authMiddleware.js';
+
+
+dotenv.config();
+connectDB();
+const app = express();
+app.use(express.json());
+
+
+app.get("/", (req, res) => {
+  res.send("hello world");
+});
+
+
+app.use("/api/admin", authRoutes);
+
+app.use("/api/user",userRoutes);
+
+
+app.use("/api/products", productRoutes);
+
+
+
+
+
+
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`server is running on port ${PORT}`);
+});
